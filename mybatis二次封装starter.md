@@ -1,6 +1,6 @@
 # plasticene-boot-starter-mybatis
 
-`plasticene-boot-starter-mybatis` starter组件是基于mybatis-plus进行二次封装，实现对数据库的操作的。如果没有使用mybatis-plus框架，可以先到[[ mybatis-plus官网](https://baomidou.com/pages/24112f/)](https://baomidou.com/pages/24112f/)入门一波。
+`plasticene-boot-starter-mybatis` starter组件是基于mybatis-plus进行二次封装，实现对数据库的操作的。如果没有使用mybatis-plus框架，可以先到[mybatis-plus官网](https://baomidou.com/pages/24112f/)入门一波。
 
 ### 1.分页插件注入
 
@@ -17,7 +17,7 @@
 
 在业务开发表设计过程中，每张表都有公共字段创建时间、更新时间、创建人、更新人....等等。我们把这些字段抽取到实体基类，方便统一处理。
 
-[[BaseDO ](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/metadata/BaseDO.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/metadata/BaseDO.java)是所有数据库实体的**父类**
+[BaseDO](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/metadata/BaseDO.java)是所有数据库实体的**父类**
 
 ```java
 @Data
@@ -50,7 +50,7 @@ public class BaseDO implements Serializable {
 }
 ```
 
-[[DefaultDBFieldHandler](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/DefaultDBFieldHandler.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/DefaultDBFieldHandler.java)对公共字段属性进行自动填充：
+[DefaultDBFieldHandler](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/DefaultDBFieldHandler.java)对公共字段属性进行自动填充：
 
 ```java
 /**
@@ -130,15 +130,15 @@ public class DataSource extends BaseDO implements Serializable {
 
 这里常用的类型转换器供业务侧使用：
 
-[[JacksonTypeHandler](https://github.com/baomidou/mybatis-plus/blob/a3e121c27cd26cb7c546dfb88190f3b1f574dc38/mybatis-plus-extension/src/main/java/com/baomidou/mybatisplus/extension/handlers/JacksonTypeHandler.java)](https://github.com/baomidou/mybatis-plus/blob/a3e121c27cd26cb7c546dfb88190f3b1f574dc38/mybatis-plus-extension/src/main/java/com/baomidou/mybatisplus/extension/handlers/JacksonTypeHandler.java): 通用的 Jackson 实现 JSON 字段类型处理器
+[JacksonTypeHandler](https://github.com/baomidou/mybatis-plus/blob/a3e121c27cd26cb7c546dfb88190f3b1f574dc38/mybatis-plus-extension/src/main/java/com/baomidou/mybatisplus/extension/handlers/JacksonTypeHandler.java): 通用的 Jackson 实现 JSON 字段类型处理器
 
-[[JsonStringSetTypeHandler](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/JsonStringSetTypeHandler.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/JsonStringSetTypeHandler.java)：Set<String> 的类型转换器
+[JsonStringSetTypeHandler](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/JsonStringSetTypeHandler.java)：Set<String> 的类型转换器
 
 ### 4.BaseMapperX
 
-[[BaseMapperX](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/mapper/BaseMapperX.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/mapper/BaseMapperX.java)接口，继承 MyBatis Plus 的 BaseMapper 接口，提供更强的 CRUD 操作能力。
+[BaseMapperX](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/mapper/BaseMapperX.java)接口，继承 MyBatis Plus 的 BaseMapper 接口，提供更强的 CRUD 操作能力。
 
-将`selectPage`分页查询封装返回自定义的数据结构[[PageResult](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-common/src/main/java/com/plasticene/boot/common/pojo/PageResult.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-common/src/main/java/com/plasticene/boot/common/pojo/PageResult.java)
+将`selectPage`分页查询封装返回自定义的数据结构[PageResult](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-common/src/main/java/com/plasticene/boot/common/pojo/PageResult.java)
 
 ```JAVA
 public interface BaseMapperX<T> extends BaseMapper<T> {
@@ -157,7 +157,7 @@ mybatis-plus提供的mapper层`insertBatch()`方法，遍历数组，逐条插�
 
 ### 5.条件构造器
 
-继承 MyBatis Plus 的条件构造器，拓展了 [[LambdaQueryWrapperX ](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/query/LambdaQueryWrapperX.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/query/LambdaQueryWrapperX.java)和 [[QueryWrapperX](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/query/QueryWrapperX.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/query/QueryWrapperX.java)类，主要是增加 xxxIfPresent 方法，用于判断值不存在的时候，不要拼接到条件中，提供流式拼接条件。示例如下：
+继承 MyBatis Plus 的条件构造器，拓展了 [LambdaQueryWrapperX](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/query/LambdaQueryWrapperX.java)和 [QueryWrapperX](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/query/QueryWrapperX.java)类，主要是增加 xxxIfPresent 方法，用于判断值不存在的时候，不要拼接到条件中，提供流式拼接条件。示例如下：
 
 ```java
     public PageResult<RoleDO> selectPage(RolePageReqVO reqVO) {
@@ -172,9 +172,9 @@ mybatis-plus提供的mapper层`insertBatch()`方法，遍历数组，逐条插�
 
 ### 6.字段加密
 
-[[EncryptTypeHandler](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/EncryptTypeHandler.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/EncryptTypeHandler.java)：实现数据库的字段加密与解密。
+[EncryptTypeHandler](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/handlers/EncryptTypeHandler.java)：实现数据库的字段加密与解密。
 
-默认提供了基于base64加密算法[[Base64EncryptService](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/Base64EncryptService.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/Base64EncryptService.java)和AES加密算法[[AESEncryptService](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/AESEncryptService.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/AESEncryptService.java)，当然业务侧也可以自定义加密算法，这需要实现接口[[EncryptService](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/EncryptService.java)](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/EncryptService.java)，并把实现类注入到容器中即可。加密功能核心逻辑：
+默认提供了基于base64加密算法[Base64EncryptService](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/Base64EncryptService.java)和AES加密算法[AESEncryptService](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/AESEncryptService.java)，当然业务侧也可以自定义加密算法，这需要实现接口[EncryptService](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/src/main/java/com/plasticene/boot/mybatis/core/encrypt/EncryptService.java)，并把实现类注入到容器中即可。加密功能核心逻辑：
 
 ```java
 @Bean
