@@ -1,4 +1,3 @@
-# plasticene-boot-starter-parent
 
 ## 1.项目介绍
 
