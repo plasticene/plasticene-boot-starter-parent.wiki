@@ -1,3 +1,4 @@
+# plasticene-boot-starter-parent
 
 ## 1.项目介绍
 
@@ -7,11 +8,13 @@
 - 严格控制包依赖和统一版本管理，做到**最少化依赖**。
 - 注重代码规范和注释，非常适合个人学习和企业使用。
 
+**文档**：https://github.com/plasticene/plasticene-boot-starter-parent/wiki
+
 项目地址：
 
-**github地址**：https://github.com/plasticene/plasticene-boot-starter-parent
+**Github地址**：https://github.com/plasticene/plasticene-boot-starter-parent
 
-**gitee地址**：https://gitee.com/plasticene3/plasticene-boot-starter-parent
+**Gitee地址**：https://gitee.com/plasticene3/plasticene-boot-starter-parent
 
 ## 2.项目结构
 
@@ -42,10 +45,10 @@ plasticene-boot-starter-parent -- 父项目
 | :--: | ------------------------------------------------------------ | ------------------------------------------------------------ | :----------------------------------------------------------: |
 |  🚀   | [plasticene-boot-starter-parent](https://github.com/plasticene/plasticene-boot-starter-parent) | 父项目，统一依赖版本管理                                     | [plasticene-parent](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/README.md) |
 |  🚀   | [plasticene-boot-starter-banner](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-banner) | 自定义项目启动图案，配置控制台打印相关信息等等               |                                                              |
-|  🚀   | [plasticene-boot-starter-cache](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-cache) | 基于spring cache实现多级缓存                                 | [多级缓存](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-cache/%E5%A4%9A%E7%BA%A7%E7%BC%93%E5%AD%98%E6%96%87%E6%A1%A3.md) |
-|  🚀   | [plasticene-boot-starter-mybatis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-mybatis) | 基于mybatis-plus进行二次封装整合                             | [mybatis starter](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/plasticene-boot-starter-mybatis/mybatis%E5%B0%81%E8%A3%85%E6%96%87%E6%A1%A3.md) |
+|  🚀   | [plasticene-boot-starter-cache](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-cache) | 基于spring cache实现多级缓存                                 | [多级缓存](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/multilevel-cache(%E5%A4%9A%E7%BA%A7%E7%BC%93%E5%AD%98)) |
+|  🚀   | [plasticene-boot-starter-mybatis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-mybatis) | 基于mybatis-plus进行二次封装整合                             | [mybatis starter](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/mybatis%E4%BA%8C%E6%AC%A1%E5%B0%81%E8%A3%85starter) |
 |  🚀   | [plasticene-boot-starter-redis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-redis) | 实现常规redis操作封装，基于redis实现分布式限流，基于redisson实现分布式锁 |                                                              |
-|  🚀   | [plasticene-boot-starter-web](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-web) | 实现链路追踪traceId、接口请求日志打印、统计返回结构封装、全局异常处理、swagger配置等 |                                                              |
+|  🚀   | [plasticene-boot-starter-web](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-web) | 实现链路追踪traceId、接口请求日志打印、统计返回结构封装、全局异常处理、swagger配置等 | [web starter](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/plasticene-boot-starter-web) |
 |  🚀   | [plasticene-common](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-common) | 定义公共pojo类、业务异常类、工具类，枚举，线程池等等         |                                                              |
 
 
@@ -75,7 +78,59 @@ plasticene-boot-starter-parent -- 父项目
 | [jdk](https://github.com/openjdk/jdk)                        | Java 开发工具包       | >=1.8         |
 | [maven](https://maven.apache.org/)                           | Java 管理与构建工具   | >=3.5.0       |
 
-## 4. 交流反馈
+## 4.使用示例
+
+在业务团队项目服务的工程中按下面引入`plasticene-boot-starter-parent`相关依赖即可：
+
+```xml
+   <!-- 使用plasticene-boot-starter-parent代替spring boot官方parent，统一依赖版本管理 -->
+   <parent>
+        <artifactId>plasticene-boot-starter-parent</artifactId>
+        <groupId>com.plasticene.boot</groupId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+    
+    <!-- 引入相关依赖 -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.plasticene.boot</groupId>
+                <artifactId>plasticene-boot-starter-banner</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.plasticene.boot</groupId>
+                <artifactId>plasticene-boot-starter-mybatis</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.plasticene.boot</groupId>
+                <artifactId>plasticene-boot-starter-web</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.plasticene.boot</groupId>
+                <artifactId>plasticene-boot-starter-redis</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.plasticene.boot</groupId>
+                <artifactId>plasticene-boot-starter-cache</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+
+        </dependencies>
+    </dependencyManagement>
+
+```
+
+
+
+## 5. 交流反馈
 
 - 如果有问题或者其他交流，可以通过 [Github Issue](https://github.com/plasticene/plasticene-boot-starter-parent/issues)或者 [Gitee Issue](https://gitee.com/plasticene3/plasticene-boot-starter-parent/issues)进行反馈。提交`ISSUS`时，请务必写清楚问题的具体原因，重现步骤和环境(上下文)，以便作者后期重现排查解决。
 
