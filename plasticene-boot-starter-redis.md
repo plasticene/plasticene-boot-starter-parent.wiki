@@ -250,10 +250,9 @@ public class RateLimitAspect {
 
 基于Redis的Redisson分布式可重入锁[`RLock`](http://static.javadoc.io/org.redisson/redisson/3.10.0/org/redisson/api/RLock.html) Java对象实现了`java.util.concurrent.locks.Lock`接口，所以其使用套路就和juc并发包下lock一样。如果对redisson不太了解的，可自行浏览[官方文档](https://github.com/redisson/redisson/wiki/%E7%9B%AE%E5%BD%95)学习使用非常容易上手，或者阅读本人整理的[《分布式锁实现方案：Redisson》](http://www.shepherd126.top/archives/%E5%88%86%E5%B8%83%E5%BC%8F%E9%94%81%E5%AE%9E%E7%8E%B0%E6%96%B9%E6%A1%88redisson)文章
 
-redis的`setNx`命令实现分布式锁存在问题示例如下：
+redis的`setNx`命令实现分布式锁存在问题示例如下：下面是我一个mall项目查询商品分类树的方法，不需要过多关注该方法业务，我们只需要关心分布锁的实现即可。
 
 ```java
-下面是我一个mall项目查询商品分类树的方法，不需要过多关注该方法业务，我们只需要关心分布锁的实现即可。
 
   List<CategoryDTO> getCategoryTreeWithRedisLock() {
 
@@ -300,11 +299,12 @@ redis的`setNx`命令实现分布式锁存在问题示例如下：
 ```
 
 redis实现分布式锁，使用命令set key value [EX seconds] [NX|XX]，但有如下问题：
-1、加锁和设置过期时间必须是原子性的，不然有可能加锁之后还没有执行到设置过期时间代码时服务不可用，锁一直不释放，造成死锁
-2、主动删除key，即解锁需要注意：如果在key设置的过期时间之前删除key那么没问题，测试业务执行完正常解锁，但是如果删除key在过期之后就有问题了，此时当前线程的锁已经因为过期自动解锁，另外的请求线程拿到锁，所以这时候删除的不是当前线程的锁，
-解决方案：利用CAS原理，删除之前先比较value值是不是之前存放进去的，这里为了保证每次的value都不一样，使用uuid生成value，但是这时候有一种情况就是你去拿value的时候锁没有过期，此时拿到value和传入的一样，但是当你刚刚获取完value之后锁就过期了，其他请求线程拿到锁，然后你再根据传入的值和获取的value值去删除锁，这时候删除的是其他请求线程的锁，造成问题，所以利用CAS原理值比较和删除锁必须是原子性操作。
 
-当然上面代码出现并不是一定就会出现上述问题的，一般情况下是可以正常使用的，但是在某些情况下会出现，并入并发量大的时候。
+- 加锁和设置过期时间必须是原子性的，不然有可能加锁之后还没有执行到设置过期时间代码时服务不可用，锁一直不释放，造成死锁-
+- 主动删除key，即解锁需要注意：如果在key设置的过期时间之前删除key那么没问题，测试业务执行完正常解锁，但是如果删除key在过期之后就有问题了，此时当前线程的锁已经因为过期自动解锁，另外的请求线程拿到锁，所以这时候删除的不是当前线程的锁，
+  解决方案：利用CAS原理，删除之前先比较value值是不是之前存放进去的，这里为了保证每次的value都不一样，使用uuid生成value，但是这时候有一种情况就是你去拿value的时候锁没有过期，此时拿到value和传入的一样，但是当你刚刚获取完value之后锁就过期了，其他请求线程拿到锁，然后你再根据传入的值和获取的value值去删除锁，这时候删除的是其他请求线程的锁，造成问题，所以利用CAS原理值比较和删除锁必须是原子性操作。
+
+当然上面代码并不是一定就会出现上述问题的，一般情况下是可以正常使用的，但是在某些情况下会出现，如并发量大的时候。
 
 下面通过**`自定义注解`、`aop`、`redisson` 优雅地实现分布式锁**：
 
@@ -472,7 +472,7 @@ public class LockAspect extends AbstractAspectSupport {
 
 ```
 
-注意，这里封装只注入单节点模式下的redisson client：
+注意，这里只封装注入了单节点模式下的redisson client：
 
 ```java
     /**
@@ -495,7 +495,7 @@ public class LockAspect extends AbstractAspectSupport {
     }
 ```
 
-如果使用redis其他模式，比如说集群，请在业务侧自行注入对应模式的redisson clien
+如果使用redis其他模式，比如说集群，请在业务侧自行注入对应模式的redisson client
 
 **使用示例**
 
