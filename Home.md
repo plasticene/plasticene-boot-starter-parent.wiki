@@ -43,40 +43,43 @@ plasticene-boot-starter-parent -- 父项目
 
 |      | 模块                                                         | 功能                                                         |                             文档                             |
 | :--: | ------------------------------------------------------------ | ------------------------------------------------------------ | :----------------------------------------------------------: |
-|  🚀   | [plasticene-boot-starter-parent](https://github.com/plasticene/plasticene-boot-starter-parent) | 父项目，统一依赖版本管理                                     | [plasticene-parent](https://github.com/plasticene/plasticene-boot-starter-parent/blob/main/README.md) |
+|  🚀   | [plasticene-boot-starter-parent](https://github.com/plasticene/plasticene-boot-starter-parent) | 父项目，统一依赖版本管理                                     | [plasticene-parent](https://github.com/plasticene/plasticene-boot-starter-parent/wiki) |
 |  🚀   | [plasticene-boot-starter-banner](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-banner) | 自定义项目启动图案，配置控制台打印相关信息等等               |                                                              |
-|  🚀   | [plasticene-boot-starter-cache](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-cache) | 基于spring cache实现多级缓存                                 | [多级缓存](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/multilevel-cache(%E5%A4%9A%E7%BA%A7%E7%BC%93%E5%AD%98)) |
-|  🚀   | [plasticene-boot-starter-mybatis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-mybatis) | 基于mybatis-plus进行二次封装整合                             | [mybatis starter](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/mybatis%E4%BA%8C%E6%AC%A1%E5%B0%81%E8%A3%85starter) |
-|  🚀   | [plasticene-boot-starter-redis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-redis) | 实现常规redis操作封装，基于redis实现分布式限流，基于redisson实现分布式锁 |                                                              |
-|  🚀   | [plasticene-boot-starter-web](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-web) | 实现链路追踪traceId、接口请求日志打印、统计返回结构封装、全局异常处理、swagger配置等 | [web starter](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/plasticene-boot-starter-web) |
+|  🚀   | [plasticene-boot-starter-cache](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-cache) | 基于spring cache实现多级缓存                                 | [cache](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/multilevel-cache(%E5%A4%9A%E7%BA%A7%E7%BC%93%E5%AD%98)) |
+|  🚀   | [plasticene-boot-starter-mybatis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-mybatis) | 基于mybatis-plus进行二次封装整合                             | [mybatis](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/mybatis%E4%BA%8C%E6%AC%A1%E5%B0%81%E8%A3%85starter) |
+|  🚀   | [plasticene-boot-starter-redis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-redis) | 实现常规redis操作封装，基于redis实现分布式限流，基于redisson实现分布式锁 | [redis](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/plasticene-boot-starter-redis) |
+|  🚀   | [plasticene-boot-starter-web](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-web) | 实现链路追踪traceId、接口请求日志打印、统计返回结构封装、全局异常处理、swagger配置等 | [web](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/plasticene-boot-starter-web) |
 |  🚀   | [plasticene-common](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-common) | 定义公共pojo类、业务异常类、工具类，枚举，线程池等等         |                                                              |
 
 
 
 ## 3.技术选型
 
-| 框架                                                         | 说明                  | 版本          |
-| ------------------------------------------------------------ | --------------------- | ------------- |
-| [Spring Boot](https://spring.io/projects/spring-boot)        | 应用开发框架          | 2.3.4.RELEASE |
-| [MySQL](https://www.mysql.com/cn/)                           | 数据库服务器          | 5.7           |
-| [Druid](https://github.com/alibaba/druid)                    | JDBC 连接池、监控组件 | 1.2.8         |
-| [MyBatis Plus](https://mp.baomidou.com/)                     | MyBatis 增强工具包    | 3.5.2         |
-| [Redis](https://redis.io/)                                   | key-value 数据库      | 5.0           |
-| [Redisson](https://github.com/redisson/redisson)             | Redis 客户端          | 3.17.4        |
-| [Spring MVC](https://github.com/spring-projects/spring-framework/tree/master/spring-webmvc) | MVC 框架              | 5.2.9.RELEASE |
-| [Hibernate Validator](https://github.com/hibernate/hibernate-validator) | 参数校验组件          | 6.1.5.Final   |
-| [Knife4j](https://gitee.com/xiaoym/knife4j)                  | Swagger 增强 UI 实现  | 3.0.2         |
-| [Jackson](https://github.com/FasterXML/jackson)              | JSON 工具库           | 2.11.2        |
-| [Lombok](https://projectlombok.org/)                         | 消除冗长的 Java 代码  | 1.16.14       |
-| [JUnit](https://junit.org/junit5/)                           | Java 单元测试框架     | 5.8.2         |
-| [Mockito](https://github.com/mockito/mockito)                | Java Mock 框架        | 4.0.0         |
-| [Hutool](https://www.hutool.cn/docs/#/)                      | 常用工具类框架        | 5.7.20        |
-| [transmittable-thread-local](https://github.com/alibaba/transmittable-thread-local) | 线程池异步上下文传递  | 2.12.2        |
-| [caffeine](https://github.com/ben-manes/caffeine)            | 高性能本地缓存之王    | 2.8.5         |
-| [slf4j](https://www.slf4j.org/)                              | 日志框架              | 1.7.36        |
-| [aspectj](https://www.eclipse.org/aspectj/)                  | 切面框架              | 1.9.6         |
-| [jdk](https://github.com/openjdk/jdk)                        | Java 开发工具包       | >=1.8         |
-| [maven](https://maven.apache.org/)                           | Java 管理与构建工具   | >=3.5.0       |
+| 框架                                                         | 说明                  | 版本        |
+| ------------------------------------------------------------ | --------------------- | ----------- |
+| [Spring Boot](https://spring.io/projects/spring-boot)        | 应用开发框架          | 2.7.0       |
+| [Spring Cloud](https://spring.io/projects/spring-cloud)      | 微服务开发框架        | 2021.0.3    |
+| [Spring Cloud Alibaba](https://spring.io/projects/spring-cloud-alibaba) | 微服务开发框架        | 2021.0.1.0  |
+| [Openfeign](https://spring.io/projects/spring-cloud-openfeign) | 声明式 REST 客户端    | 3.1.3       |
+| [MySQL](https://www.mysql.com/cn/)                           | 数据库服务器          | 5.7         |
+| [Druid](https://github.com/alibaba/druid)                    | JDBC 连接池、监控组件 | 1.2.8       |
+| [MyBatis Plus](https://mp.baomidou.com/)                     | MyBatis 增强工具包    | 3.5.2       |
+| [Redis](https://redis.io/)                                   | key-value 数据库      | 5.0         |
+| [Redisson](https://github.com/redisson/redisson)             | Redis 客户端          | 3.17.4      |
+| [Spring MVC](https://github.com/spring-projects/spring-framework/tree/master/spring-webmvc) | MVC 框架              | 5.3.20      |
+| [Hibernate Validator](https://github.com/hibernate/hibernate-validator) | 参数校验组件          | 6.1.5.Final |
+| [Knife4j](https://gitee.com/xiaoym/knife4j)                  | Swagger 增强 UI 实现  | 3.0.2       |
+| [Jackson](https://github.com/FasterXML/jackson)              | JSON 工具库           | 2.11.2      |
+| [Lombok](https://projectlombok.org/)                         | 消除冗长的 Java 代码  | 1.16.14     |
+| [JUnit](https://junit.org/junit5/)                           | Java 单元测试框架     | 5.8.2       |
+| [Mockito](https://github.com/mockito/mockito)                | Java Mock 框架        | 4.0.0       |
+| [Hutool](https://www.hutool.cn/docs/#/)                      | 常用工具类框架        | 5.7.20      |
+| [transmittable-thread-local](https://github.com/alibaba/transmittable-thread-local) | 线程池异步上下文传递  | 2.12.2      |
+| [caffeine](https://github.com/ben-manes/caffeine)            | 高性能本地缓存之王    | 2.8.5       |
+| [slf4j](https://www.slf4j.org/)                              | 日志框架              | 1.7.36      |
+| [aspectj](https://www.eclipse.org/aspectj/)                  | 切面框架              | 1.9.6       |
+| [jdk](https://github.com/openjdk/jdk)                        | Java 开发工具包       | >=1.8       |
+| [maven](https://maven.apache.org/)                           | Java 管理与构建工具   | >=3.5.0     |
 
 ## 4.使用示例
 
