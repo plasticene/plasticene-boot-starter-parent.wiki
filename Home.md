@@ -8,9 +8,18 @@
 - 严格控制包依赖和统一版本管理，做到**最少化依赖**。
 - 注重代码规范和注释，非常适合个人学习和企业使用。
 
-**文档**：https://github.com/plasticene/plasticene-boot-starter-parent/wiki
+**实现功能概述：**
 
-项目地址：
+- 整合redis+caffeine实现**多级缓存**
+- 基于mybatis-plus封装实现**分页、多租户插件，公共属性自动填充，复杂字段类型处理，字段数据加密**，逻辑删除等。
+- 基于redis实现**分布式限流注解**，基于Redisson实现**分布式锁注解**，以及对redis常用命令和组件的封装
+- 实现**license证书生成与检验**，只需引入依赖，**开箱即用**。
+- 实现web设置接口traceId实现**链路追踪**，**接口访问日志打印**，**全局异常和响应结果统一处理封装**，整合接口文档knife框架等
+- 自定义启动banner图案和控制台打印
+- 基于**TransmittableThreadLocal封装线程池**实现父子线程之间的数据传递
+- 封装公共pojo类、业务异常类、工具类
+
+**开发文档**：https://github.com/plasticene/plasticene-boot-starter-parent/wiki
 
 **Github地址**：https://github.com/plasticene/plasticene-boot-starter-parent
 
@@ -27,6 +36,7 @@ plasticene-boot-starter-parent -- 父项目
 │  ├─plasticene-boot-starter-mybatis -- mybatis starter
 │  ├─plasticene-boot-starter-redis -- redis starter
 │  ├─plasticene-boot-starter-web -- web starter
+│  ├─plasticene-boot-starter-license -- license starter
 │  ├─plasticene-common -- 公共、基础
 ```
 
@@ -49,6 +59,7 @@ plasticene-boot-starter-parent -- 父项目
 |  🚀   | [plasticene-boot-starter-mybatis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-mybatis) | 基于mybatis-plus进行二次封装整合                             | [mybatis](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/mybatis%E4%BA%8C%E6%AC%A1%E5%B0%81%E8%A3%85starter) |
 |  🚀   | [plasticene-boot-starter-redis](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-redis) | 实现常规redis操作封装，基于redis实现分布式限流，基于redisson实现分布式锁 | [redis](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/plasticene-boot-starter-redis) |
 |  🚀   | [plasticene-boot-starter-web](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-web) | 实现链路追踪traceId、接口请求日志打印、统计返回结构封装、全局异常处理、swagger配置等 | [web](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/plasticene-boot-starter-web) |
+|  🚀   | [plasticene-boot-starter-license](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-boot-starter-license) | license版权证书生成与验证                                    | [license](https://github.com/plasticene/plasticene-boot-starter-parent/wiki/plasticene-boot-starter-license) |
 |  🚀   | [plasticene-common](https://github.com/plasticene/plasticene-boot-starter-parent/tree/main/plasticene-common) | 定义公共pojo类、业务异常类、工具类，枚举，线程池等等         |                                                              |
 
 
@@ -78,6 +89,7 @@ plasticene-boot-starter-parent -- 父项目
 | [caffeine](https://github.com/ben-manes/caffeine)            | 高性能本地缓存之王    | 2.8.5       |
 | [slf4j](https://www.slf4j.org/)                              | 日志框架              | 1.7.36      |
 | [aspectj](https://www.eclipse.org/aspectj/)                  | 切面框架              | 1.9.6       |
+| [truelicense](https://truelicense.namespace.global/)         | license证书管理引擎   | 1.33        |
 | [jdk](https://github.com/openjdk/jdk)                        | Java 开发工具包       | >=1.8       |
 | [maven](https://maven.apache.org/)                           | Java 管理与构建工具   | >=3.5.0     |
 
@@ -137,7 +149,7 @@ plasticene-boot-starter-parent -- 父项目
 
 ```
 
-
+完整项目服务整合代码示例请看：https://github.com/plasticene/fast-api
 
 ## 5. 交流反馈
 
